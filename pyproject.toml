@@ -104,7 +104,7 @@ openvino = [
 ]
 export = [
   "openvino==2026.5.0",
-  "nncf==3.4.0",
+  "nncf==3.5.0",
 ]
 
 [tool.ruff]
