@@ -31,7 +31,7 @@ jobs:
 
       # Renovate 44.x declares engines.node ^24.11.0 (checked across npm's 44.0.0-44.198.0, no
       # release raises the floor); the app/build toolchain is independently Node 26.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         timeout-minutes: 5
         with:
           node-version: "24"
@@ -47,7 +47,7 @@ jobs:
         shell: bash
         run: bash scripts/ci_node_linux.sh 24 11
 
-      # renovate: datasource=npm depName=renovate 44.251.0
+      # renovate: datasource=npm depName=renovate 45.5.0
       # The step takes its pin from that tag: renovate.json's custom.regex manager rewrites the
       # tag, so the version Renovate tracks, the version a reader sees, and the version that runs
       # here are the same string and can never drift apart (PR #462 failed because a second copy
