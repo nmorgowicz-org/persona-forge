@@ -58,7 +58,7 @@ jobs:
 
       # uv build invokes Hatch's standard wheel hook, which runs the frontend's npm ci/check/build
       # steps to bake the Studio UI into the wheel.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ env.NODE_VERSION }}
 
@@ -351,7 +351,7 @@ jobs:
 
       - name: Update published release with artifacts
         if: github.event_name == 'release' && !inputs.dry_run
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
         with:
           tag_name: ${{ github.ref_name }}
           body: ${{ github.event.release.body }}
@@ -361,7 +361,7 @@ jobs:
 
       - name: Create manual release with generated notes
         if: github.event_name == 'workflow_dispatch' && !inputs.dry_run
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
         with:
           tag_name: ${{ github.event.inputs.tag_name }}
           generate_release_notes: true
