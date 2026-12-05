@@ -126,6 +126,11 @@ export function useStitchPreview(plan: StitchPlanState): StitchPreviewState {
     if (hash === lastHashRef.current) return
     lastHashRef.current = hash
     if (plan.clips.length === 0) {
+      // Empty-plan teardown: cancel() aborts the in-flight render and revokes the debounce,
+      // then has to clear isRendering in the same pass -- a stale spinner would keep the
+      // Preview button disabled over an arrangement that has nothing to render. The state
+      // write is inseparable from that external-system cleanup, so it is deliberate.
+      // oxlint-disable-next-line react/set-state-in-effect
       cancel()
       swapUrl(null)
       setIsStale(false)

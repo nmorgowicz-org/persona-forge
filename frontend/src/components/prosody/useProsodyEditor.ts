@@ -141,24 +141,45 @@ export function useProsodyEditor(
     setVariantsReady(true)
   }, [voiceId])
 
-  useEffect(() => {
-    setPreview((prev) => {
-      if (prev) URL.revokeObjectURL(prev.url)
-      return null
-    })
+  // Voice switch: the previous clip's metrics, per-marker nudges and error no longer describe
+  // this voice, so they are cleared during render (React's "adjust state when a prop changes"
+  // pattern) rather than from an effect -- an effect paints the old values for a frame first,
+  // which is the cascading render react/set-state-in-effect exists to stop. The preview itself
+  // owns an object URL, so it is released by the voice-switch cleanup below instead of being
+  // mutated here; the variant reload is async and stays in the effect.
+  const [sessionVoiceId, setSessionVoiceId] = useState(voiceId)
+  if (sessionVoiceId !== voiceId) {
+    setSessionVoiceId(voiceId)
     setPreviewMetrics(null)
     setTargetOverrides({})
     setError(null)
-    void refresh().catch((err) => setError(err instanceof Error ? err.message : String(err)))
+  }
+
+  useEffect(() => {
+    void (async () => {
+      try {
+        await refresh()
+      } catch (err) {
+        setError(err instanceof Error ? err.message : String(err))
+      }
+    })()
   }, [refresh])
 
-  // Reset any cached boundaries when the clip identity or its transcript changes — the
-  // old alignment no longer describes this audio/text.
-  useEffect(() => {
+  // Reset any cached boundaries when the clip identity or its transcript changes — the old
+  // alignment no longer describes this audio/text. Adjusted during render for the same reason
+  // as the block above, which also means the lazy-alignment effect further down already sees
+  // cleared boundaries on the new clip's first pass.
+  const [alignSource, setAlignSource] = useState({ voiceId, sampleText: voice.sample_text, sha256: voice.sha256 })
+  if (
+    alignSource.voiceId !== voiceId ||
+    alignSource.sampleText !== voice.sample_text ||
+    alignSource.sha256 !== voice.sha256
+  ) {
+    setAlignSource({ voiceId, sampleText: voice.sample_text, sha256: voice.sha256 })
     setAlignBoundaries(null)
     setAlignError(null)
     setAlignWarning(null)
-  }, [voiceId, voice.sample_text, voice.sha256])
+  }
 
   // Voice switch / unmount: stop any variant preview playback and release its object
   // URL, drop the main preview (revoking its URL), and reset the per-variant state that
@@ -239,6 +260,9 @@ export function useProsodyEditor(
   // poller releases its busy flag.
   useEffect(() => {
     if (resolvedPrecise && hasTranscript && alignBoundaries === null && !alignBusy) {
+      // runAlignment is async: every setState it makes happens in the continuation after
+      // `await startVoiceAlignment(...)`, never synchronously in this effect body.
+      // oxlint-disable-next-line react/set-state-in-effect
       void runAlignment()
     }
     return () => {

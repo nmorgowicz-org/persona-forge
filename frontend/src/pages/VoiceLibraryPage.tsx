@@ -821,14 +821,23 @@ function VoiceCard({
   // content is portaled to <body> and visually overlaps the card, which steals the pointer's
   // hit-test target and makes framer-motion's whileHover think the card was left — collapsing the
   // hover-lift mid-interaction. Pin the lift on while either popover is open to stop that.
-  const [prosodyPopoverOpen, setProsodyPopoverOpen] = useState(false)
+  const [prosodyPopoverOpen, setProsodyPopoverOpen] = useState(Boolean(autoOpenProsody))
   const [moreActionsPopoverOpen, setMoreActionsPopoverOpen] = useState(false)
   const [deepLinkFocused, setDeepLinkFocused] = useState(false)
   const cardRef = useRef<HTMLDivElement | null>(null)
 
+  // Deep-link: the caller (Stitch Studio after a save, the health banner's "Review" action)
+  // asked for this card's prosody popover. Opening it is a pure function of the prop, so it is
+  // applied during render: the initial state carries the mount case and the adjust below carries
+  // a request that arrives while the card is already mounted. The effect keeps only the work
+  // that really is external -- scrolling the DOM and consuming the one-shot store flag.
+  const [autoOpenRequest, setAutoOpenRequest] = useState(autoOpenProsody)
+  if (autoOpenProsody !== autoOpenRequest) {
+    setAutoOpenRequest(autoOpenProsody)
+    if (autoOpenProsody) setProsodyPopoverOpen(true)
+  }
   useEffect(() => {
     if (!autoOpenProsody) return
-    setProsodyPopoverOpen(true)
     cardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
     onAutoOpenProsodyConsumed?.()
     // Only ever fire once per mount for a freshly-stitched voice — consuming clears the
@@ -1220,10 +1229,11 @@ export function VoiceLibraryPage() {
   const [activeTab, setActiveTab] = useState<'voices' | 'builtin' | 'segments' | 'compare'>(() =>
     getPref<'voices' | 'builtin' | 'segments' | 'compare'>('voiceLibrary.tab', 'voices'),
   )
-  // setPref only on genuine user/system-driven changes below (Tabs onValueChange, the
-  // deep-link effect) -- not here. A useEffect keyed on activeTab also fires on the initial
-  // mount, which would silently write the *default* value to the server the first time
-  // anyone opens the library, before the user has chosen anything.
+  // setPref only on genuine user-driven changes (Tabs onValueChange) -- not here, and not from
+  // the deep-link adjust below. A useEffect keyed on activeTab also fires on the initial mount,
+  // which would silently write the *default* value to the server the first time anyone opens
+  // the library, before the user has chosen anything; the deep-link likewise must never
+  // persist a tab the user did not pick.
   function selectTab(tab: 'voices' | 'builtin' | 'segments' | 'compare') {
     setActiveTab(tab)
     setPref('voiceLibrary.tab', tab)
@@ -1244,12 +1254,12 @@ export function VoiceLibraryPage() {
 
   // Both deep-link targets identify a voice, which only renders under the "voices" tab.
   // Without this, a stale persisted "segments" tab (from an earlier session or, in E2E,
-  // an earlier spec) hides the card the caller is trying to focus.
-  useEffect(() => {
-    if ((voiceLibraryFocusVoiceId || deepLinkProsodyVoiceId) && activeTab !== 'voices') {
-      setActiveTab('voices')
-    }
-  }, [voiceLibraryFocusVoiceId, deepLinkProsodyVoiceId, activeTab])
+  // an earlier spec) hides the card the caller is trying to focus. Applied during render
+  // rather than from an effect so no frame paints the wrong tab, and it writes state only --
+  // deliberately NOT selectTab(), so the deep-link never persists a tab preference (see below).
+  if ((voiceLibraryFocusVoiceId || deepLinkProsodyVoiceId) && activeTab !== 'voices') {
+    setActiveTab('voices')
+  }
 
   const [libraryVersion, setLibraryVersion] = useState(0)
 
@@ -1275,7 +1285,15 @@ export function VoiceLibraryPage() {
   const [loaded, setLoaded] = useState(false)
 
   useEffect(() => {
-    void refresh().finally(() => setLoaded(true))
+    // The effect body itself only starts the load; `loaded` flips in the continuation, after
+    // the promise settles, so nothing here writes state synchronously.
+    void (async () => {
+      try {
+        await refresh()
+      } finally {
+        setLoaded(true)
+      }
+    })()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 

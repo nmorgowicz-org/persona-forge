@@ -46,7 +46,7 @@ fn build_tray_menu<R: Runtime>(
         .build()
 }
 
-/// `icon`: the template PNG bytes on macOS (`icon_as_template`), the color mark PNG on
+/// `icon`: the template PNG bytes on macOS (`icon_templated`), the color mark PNG on
 /// Windows/Linux.
 pub fn build_tray<R: Runtime>(
     app: &AppHandle<R>,
@@ -56,13 +56,16 @@ pub fn build_tray<R: Runtime>(
 ) -> tauri::Result<TrayIcon<R>> {
     let menu = build_tray_menu(app, updates_disabled)?;
     let image = Image::from_bytes(icon_bytes)?;
-    TrayIconBuilder::with_id(ID_TRAY_ICON)
-        .icon(image)
-        .icon_as_template(is_template)
+    let builder = TrayIconBuilder::with_id(ID_TRAY_ICON)
         .menu(&menu)
         .show_menu_on_left_click(true)
-        .tooltip("Persona Forge")
-        .build(app)
+        .tooltip("Persona Forge");
+    let builder = if is_template {
+        builder.icon_templated(image)
+    } else {
+        builder.icon(image)
+    };
+    builder.build(app)
 }
 
 /// Applies the persisted tray preference to the current app session.

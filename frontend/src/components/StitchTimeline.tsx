@@ -147,6 +147,10 @@ export const StitchTimeline = memo(function StitchTimeline({
     let dead = false
     const withAudio = clips.filter((clip) => clip.sourceAudioBase64)
     if (withAudio.length === 0) {
+      // An arrangement with no audio has no shared scale to measure: drop the previous
+      // measurement in this same pass instead of leaving a stale lane height painted for
+      // a frame. The real work of this effect is the async decode below.
+      // oxlint-disable-next-line react/set-state-in-effect
       setScaleAbs(null)
       return
     }
@@ -180,10 +184,11 @@ export const StitchTimeline = memo(function StitchTimeline({
 
   // The selected clip may have been removed/reordered away; drop a selection that no longer
   // resolves so "insert after selection" silently falls back to "append at the end" instead of
-  // silently targeting a stale id.
-  useEffect(() => {
-    if (selectedClipId && !clips.some((c) => c.clipId === selectedClipId)) setSelectedClipId(null)
-  }, [clips, selectedClipId])
+  // silently targeting a stale id. Adjusted during render (React's "adjust state when the
+  // input changes" pattern) rather than from an effect: the drop is a pure function of the
+  // incoming `clips`, and doing it here means no frame is ever painted with a stale
+  // selection highlighted.
+  if (selectedClipId && !clips.some((c) => c.clipId === selectedClipId)) setSelectedClipId(null)
 
   // A single Reorder.Group drag always moves exactly one item (Framer Motion decomposes any
   // drag into a sequence of `next` arrays); the plan's domain layer (reorderStitchPlan) already
@@ -308,7 +313,12 @@ export const StitchTimeline = memo(function StitchTimeline({
   const zoomAnchorRef = useRef<{ pointerViewportX: number; pointerTimeSec: number } | null>(null)
   const scrollElRef = useRef<HTMLDivElement | null>(null)
   const ppsRef = useRef(pixelsPerSecond)
-  ppsRef.current = pixelsPerSecond
+  const totalSecondsRef = useRef(totalSeconds)
+  // ppsRef and totalSecondsRef are latest-value refs: the native wheel/hover listeners attached
+  // from the ref callback below read them at event time, so they must track the live render
+  // value. They are synced by one layout effect rather than written during render (react/refs),
+  // and that effect is declared before the scroll correction that consumes totalSecondsRef, so
+  // the correction never reads a stale value.
   // The wheel zoom and hover guide listeners are attached imperatively from the scroll
   // container's ref callback: the timeline only mounts once clips exist, so an empty-deps
   // effect would run before the element exists and never bind. Both read live values
@@ -367,8 +377,18 @@ export const StitchTimeline = memo(function StitchTimeline({
   // clamps against the expected content width (totalSeconds * newPps + rail padding), not
   // the DOM's current scrollWidth: Framer's layout animations can lag the scrollable range
   // by a frame, which would clamp the correction to 0.
-  const totalSecondsRef = useRef(totalSeconds)
-  totalSecondsRef.current = totalSeconds
+  // One layout effect syncs both latest-value refs, declared before the scroll correction below
+  // so the correction never reads a stale value (layout effects run in declaration order). The
+  // native wheel/hover listeners read these at event time, always after commit and after this
+  // has run. Keyed on exactly the values it stores, which makes it equivalent to an
+  // after-every-commit write: if neither changed, the refs already hold the right values.
+  // Writing refs during render is what react/refs forbids; react/immutability also rejects the
+  // assignment inside a dependency-less effect, so the keys are load-bearing.
+  useLayoutEffect(() => {
+    ppsRef.current = pixelsPerSecond
+    totalSecondsRef.current = totalSeconds
+  }, [pixelsPerSecond, totalSeconds])
+
   useLayoutEffect(() => {
     const anchor = zoomAnchorRef.current
     const scrollEl = scrollElRef.current
