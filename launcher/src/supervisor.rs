@@ -142,9 +142,7 @@ impl ServerHandle {
         command.wrap(ProcessGroup::leader());
         #[cfg(windows)]
         {
-            command.wrap(CreationFlags(
-                windows::Win32::System::Threading::PROCESS_CREATION_FLAGS(0x0800_0000),
-            ));
+            command.wrap(CreationFlags(0x0800_0000));
             command.wrap(JobObject);
         }
 
