@@ -7,6 +7,97 @@
 * **desktop:** recognize NVIDIA's CUDA UMD version header so CUDA 13-capable drivers select the correct accelerator environment.
 * **packaging:** preserve package-specific accelerator wheel sources in standalone launcher and desktop requirements.
 
+## [3.3.1](https://github.com/nmorgowicz-org/persona-forge/compare/persona-forge-v3.3.0...persona-forge-v3.3.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* **deps:** bump rustls from 0.23.45 to 0.23.46 in the desktop lock ([040c97b](https://github.com/nmorgowicz-org/persona-forge/commit/040c97b71de983bb02e72831a549d7a858a5c586))
+* **deps:** consolidate outstanding updates and synchronize frontend lockfile ([3fdf99b](https://github.com/nmorgowicz-org/persona-forge/commit/3fdf99b8ab7d53ece2284aec7259c2f0edf9c7d2))
+* **deps:** exclude the unused gradio tree from uv.lock ([040c97b](https://github.com/nmorgowicz-org/persona-forge/commit/040c97b71de983bb02e72831a549d7a858a5c586))
+* **deps:** override minimatch to 11.x (Dependabot [#171](https://github.com/nmorgowicz-org/persona-forge/issues/171)) ([#496](https://github.com/nmorgowicz-org/persona-forge/issues/496)) ([a265a6d](https://github.com/nmorgowicz-org/persona-forge/commit/a265a6d8fbfab4282c11f32c41746fa22f1abdbf))
+* **deps:** override minimatch to 11.x for @ts-morph/common ([a265a6d](https://github.com/nmorgowicz-org/persona-forge/commit/a265a6d8fbfab4282c11f32c41746fa22f1abdbf))
+* **deps:** update dependency gunicorn to v27 ([#491](https://github.com/nmorgowicz-org/persona-forge/issues/491)) ([329d17d](https://github.com/nmorgowicz-org/persona-forge/commit/329d17d593089b26261032f4e55c71d61dc53d30))
+* **deps:** update python dependencies ([#497](https://github.com/nmorgowicz-org/persona-forge/issues/497)) ([5cf9a5e](https://github.com/nmorgowicz-org/persona-forge/commit/5cf9a5e6657bcc850e054e67abee6912e32a5e52))
+* **deps:** update rust dependencies ([#466](https://github.com/nmorgowicz-org/persona-forge/issues/466)) ([a5cb854](https://github.com/nmorgowicz-org/persona-forge/commit/a5cb85431c301563afb8e16adc94878cde8129c2))
+* **deps:** update rust dependencies ([#490](https://github.com/nmorgowicz-org/persona-forge/issues/490)) ([344867c](https://github.com/nmorgowicz-org/persona-forge/commit/344867c88a7369895e3d8b8023f5a8af19a526db))
+* **deps:** update rust dependencies ([#500](https://github.com/nmorgowicz-org/persona-forge/issues/500)) ([cea9c8a](https://github.com/nmorgowicz-org/persona-forge/commit/cea9c8a5703b78d33b9cb4dd8aa90fbe7f67a5b3))
+* **deps:** update rust dependencies (tauri 2.13, process-wrap 11, windows 0.101) ([db81613](https://github.com/nmorgowicz-org/persona-forge/commit/db81613df1f12490204b75771978babb41b02886))
+* **desktop:** migrate tray to tauri 2.13 icon API and process-wrap 11 CreationFlags ([db81613](https://github.com/nmorgowicz-org/persona-forge/commit/db81613df1f12490204b75771978babb41b02886))
+* **frontend:** satisfy the oxlint 1.91 react/immutability rule ([a6b0661](https://github.com/nmorgowicz-org/persona-forge/commit/a6b06617469a4ebb236ef60118a745ce172cd06a))
+* **pack-process:** escalate portably when SIGKILL is unavailable ([a6b0661](https://github.com/nmorgowicz-org/persona-forge/commit/a6b06617469a4ebb236ef60118a745ce172cd06a))
+* **pack-process:** make teardown total when the runner refuses signals ([a6b0661](https://github.com/nmorgowicz-org/persona-forge/commit/a6b06617469a4ebb236ef60118a745ce172cd06a))
+
+
+### Code Refactoring
+
+* **frontend:** satisfy oxlint 1.96 React Compiler rules ([db81613](https://github.com/nmorgowicz-org/persona-forge/commit/db81613df1f12490204b75771978babb41b02886))
+
+
+### Tests
+
+* **ci:** derive the Renovate validator pin from the workflow tag instead of pinning it twice ([632813d](https://github.com/nmorgowicz-org/persona-forge/commit/632813d82734aeda92e28a6f3b00a16bcc73ce40))
+* **launcher:** stop depending on signal delivery in the retention test ([a6b0661](https://github.com/nmorgowicz-org/persona-forge/commit/a6b06617469a4ebb236ef60118a745ce172cd06a))
+* **pocket-tts:** assert the recorded config paths instead of a raw Windows path ([040c97b](https://github.com/nmorgowicz-org/persona-forge/commit/040c97b71de983bb02e72831a549d7a858a5c586))
+
+
+### Documentation
+
+* **ci:** document how the Renovate validator pin stays current ([632813d](https://github.com/nmorgowicz-org/persona-forge/commit/632813d82734aeda92e28a6f3b00a16bcc73ce40))
+* document dependency grouping policy ([3fdf99b](https://github.com/nmorgowicz-org/persona-forge/commit/3fdf99b8ab7d53ece2284aec7259c2f0edf9c7d2))
+* **pack-process:** describe the measured reason a signal cannot land ([a6b0661](https://github.com/nmorgowicz-org/persona-forge/commit/a6b06617469a4ebb236ef60118a745ce172cd06a))
+
+
+### Continuous Integration
+
+* fail fast and retry wide on stalled ARC egress ([632813d](https://github.com/nmorgowicz-org/persona-forge/commit/632813d82734aeda92e28a6f3b00a16bcc73ce40))
+* **renovate:** allow remote npm fetches during lockfile updates ([#493](https://github.com/nmorgowicz-org/persona-forge/issues/493)) ([9bad77b](https://github.com/nmorgowicz-org/persona-forge/commit/9bad77b55dc3c82eed26119d5b87a540ccb2e579))
+* **renovate:** provision the Node toolchain when setup-node installs nothing ([632813d](https://github.com/nmorgowicz-org/persona-forge/commit/632813d82734aeda92e28a6f3b00a16bcc73ce40))
+* **renovate:** single-source the Renovate validator pin and guard it against drift ([632813d](https://github.com/nmorgowicz-org/persona-forge/commit/632813d82734aeda92e28a6f3b00a16bcc73ce40))
+
+
+### Miscellaneous Chores
+
+* **deps:** bump cross-spawn ([322601c](https://github.com/nmorgowicz-org/persona-forge/commit/322601cdc123186fa428b741b3bc62b80e29a45f))
+* **deps:** bump cross-spawn from 7.0.6 to 7.1.2 in /frontend in the npm_and_yarn group across 1 directory ([#515](https://github.com/nmorgowicz-org/persona-forge/issues/515)) ([322601c](https://github.com/nmorgowicz-org/persona-forge/commit/322601cdc123186fa428b741b3bc62b80e29a45f))
+* **deps:** bump pillow ([53d6fea](https://github.com/nmorgowicz-org/persona-forge/commit/53d6fea350dc645767269b946d49ca0455695ab7))
+* **deps:** bump pillow from 12.3.0 to 13.0.0 in the uv group across 1 directory ([#460](https://github.com/nmorgowicz-org/persona-forge/issues/460)) ([53d6fea](https://github.com/nmorgowicz-org/persona-forge/commit/53d6fea350dc645767269b946d49ca0455695ab7))
+* **deps:** group renovate 44.186.7 and frontend npm updates and fix their CI ([632813d](https://github.com/nmorgowicz-org/persona-forge/commit/632813d82734aeda92e28a6f3b00a16bcc73ce40))
+* **deps:** lock file maintenance ([#471](https://github.com/nmorgowicz-org/persona-forge/issues/471)) ([8c0cab9](https://github.com/nmorgowicz-org/persona-forge/commit/8c0cab935c24acd3117d6e04eb92705195bd38fe))
+* **deps:** lock file maintenance ([#472](https://github.com/nmorgowicz-org/persona-forge/issues/472)) ([d901fbf](https://github.com/nmorgowicz-org/persona-forge/commit/d901fbf358919c5c0efd93773b1514c86c55372d))
+* **deps:** lock file maintenance ([#506](https://github.com/nmorgowicz-org/persona-forge/issues/506)) ([8ac27f5](https://github.com/nmorgowicz-org/persona-forge/commit/8ac27f5616622fd10fae6fc39f9e6267b0f4b376))
+* **deps:** lock file maintenance ([#507](https://github.com/nmorgowicz-org/persona-forge/issues/507)) ([4fbfcf3](https://github.com/nmorgowicz-org/persona-forge/commit/4fbfcf34cf385232616544b5e23244b8e62bd4c5))
+* **deps:** lock file maintenance ([#508](https://github.com/nmorgowicz-org/persona-forge/issues/508)) ([3e5c9ff](https://github.com/nmorgowicz-org/persona-forge/commit/3e5c9ff873e25184d051f31db2aae92988cfd8b9))
+* **deps:** update dependency nncf to v3.5.0 ([#514](https://github.com/nmorgowicz-org/persona-forge/issues/514)) ([1a4048c](https://github.com/nmorgowicz-org/persona-forge/commit/1a4048c8ddee09fae66c0e4841a0bd1f0e191d35))
+* **deps:** update dependency openvino to v2026.5.0 ([#512](https://github.com/nmorgowicz-org/persona-forge/issues/512)) ([bb00882](https://github.com/nmorgowicz-org/persona-forge/commit/bb00882f01f204a11f97459ae6a2bc6fc4f9f929))
+* **deps:** update dependency renovate to v44.190.1 ([#467](https://github.com/nmorgowicz-org/persona-forge/issues/467)) ([dea2db7](https://github.com/nmorgowicz-org/persona-forge/commit/dea2db7525512d6c65633889a28ad283d043ecd8))
+* **deps:** update dependency renovate to v44.198.3 ([#469](https://github.com/nmorgowicz-org/persona-forge/issues/469)) ([ca259ad](https://github.com/nmorgowicz-org/persona-forge/commit/ca259ad0b2a1e8c9945dfaa5c8ef9a367177d413))
+* **deps:** update dependency renovate to v44.199.0 ([#475](https://github.com/nmorgowicz-org/persona-forge/issues/475)) ([8c0a0d9](https://github.com/nmorgowicz-org/persona-forge/commit/8c0a0d93ab4525a232a32023f3a8ecff70008c74))
+* **deps:** update dependency renovate to v44.221.1 ([a6b0661](https://github.com/nmorgowicz-org/persona-forge/commit/a6b06617469a4ebb236ef60118a745ce172cd06a))
+* **deps:** update dependency renovate to v44.222.5 ([#488](https://github.com/nmorgowicz-org/persona-forge/issues/488)) ([27163da](https://github.com/nmorgowicz-org/persona-forge/commit/27163dabcd6c423890686093d0c8b6263ae1203a))
+* **deps:** update dependency renovate to v45.11.2 ([#517](https://github.com/nmorgowicz-org/persona-forge/issues/517)) ([7615758](https://github.com/nmorgowicz-org/persona-forge/commit/7615758d6dc4909c7f14c8d95ef6c9b12ec70389))
+* **deps:** update development and ci tooling ([#498](https://github.com/nmorgowicz-org/persona-forge/issues/498)) ([508a3a1](https://github.com/nmorgowicz-org/persona-forge/commit/508a3a1f5e901839cf4dd41c8a164f454d4247e9))
+* **deps:** update development and ci tooling ([#503](https://github.com/nmorgowicz-org/persona-forge/issues/503)) ([00d4a20](https://github.com/nmorgowicz-org/persona-forge/commit/00d4a2097b9363554dc7246f133fb9a8d01e4088))
+* **deps:** update development and ci tooling ([#505](https://github.com/nmorgowicz-org/persona-forge/issues/505)) ([800fc18](https://github.com/nmorgowicz-org/persona-forge/commit/800fc18149402490be7de6738038da57cb2f91e2))
+* **deps:** update development and ci tooling ([#516](https://github.com/nmorgowicz-org/persona-forge/issues/516)) ([55f3707](https://github.com/nmorgowicz-org/persona-forge/commit/55f3707c35605f03778d800611ed812b8d76613c))
+* **deps:** update docker base images ([#509](https://github.com/nmorgowicz-org/persona-forge/issues/509)) ([f35f7dc](https://github.com/nmorgowicz-org/persona-forge/commit/f35f7dc9a316603290e1c6302afad4dfd6524c8f))
+* **deps:** update frontend npm dependencies ([a6b0661](https://github.com/nmorgowicz-org/persona-forge/commit/a6b06617469a4ebb236ef60118a745ce172cd06a))
+* **deps:** update frontend npm dependencies ([#470](https://github.com/nmorgowicz-org/persona-forge/issues/470)) ([ae4e0c0](https://github.com/nmorgowicz-org/persona-forge/commit/ae4e0c061ced8b698567f1acbe51dbe2ff8bc1cf))
+* **deps:** update frontend npm dependencies ([#489](https://github.com/nmorgowicz-org/persona-forge/issues/489)) ([a5618a5](https://github.com/nmorgowicz-org/persona-forge/commit/a5618a5e34bf964c0a9dfbc3da58642645ebc67a))
+* **deps:** update frontend npm dependencies ([#499](https://github.com/nmorgowicz-org/persona-forge/issues/499)) ([1bfb47b](https://github.com/nmorgowicz-org/persona-forge/commit/1bfb47be8efcfacc6ca48cf21b59413538a4d7a5))
+* **deps:** update frontend npm dependencies ([#501](https://github.com/nmorgowicz-org/persona-forge/issues/501)) ([30c3528](https://github.com/nmorgowicz-org/persona-forge/commit/30c352809ead40bfbbcbf2e2bfe25e3c0e1b58b2))
+* **deps:** update frontend npm dependencies ([#502](https://github.com/nmorgowicz-org/persona-forge/issues/502)) ([724db33](https://github.com/nmorgowicz-org/persona-forge/commit/724db33797204ae7aecdee42fe93c35356879dda))
+* **deps:** update frontend npm dependencies (vite 8.4, oxlint 1.96) ([db81613](https://github.com/nmorgowicz-org/persona-forge/commit/db81613df1f12490204b75771978babb41b02886))
+* **deps:** update github/codeql-action digest to 33d7b85 ([#474](https://github.com/nmorgowicz-org/persona-forge/issues/474)) ([048e065](https://github.com/nmorgowicz-org/persona-forge/commit/048e0657fc95d32a611d9d7d23405a307b13bd68))
+* **deps:** update lock file maintenance ([a6b0661](https://github.com/nmorgowicz-org/persona-forge/commit/a6b06617469a4ebb236ef60118a745ce172cd06a))
+* **deps:** update lock file maintenance for rust dependencies ([a6b0661](https://github.com/nmorgowicz-org/persona-forge/commit/a6b06617469a4ebb236ef60118a745ce172cd06a))
+* **deps:** update node.js to 0266f6c ([#513](https://github.com/nmorgowicz-org/persona-forge/issues/513)) ([55a919a](https://github.com/nmorgowicz-org/persona-forge/commit/55a919ad8bd76159d7c0e311eea6d1c02deee79a))
+* **deps:** update node.js to e6bedef ([#492](https://github.com/nmorgowicz-org/persona-forge/issues/492)) ([803bfbd](https://github.com/nmorgowicz-org/persona-forge/commit/803bfbd3aa88ef5efb74b8197ab2e5ee8cd4d617))
+* **deps:** update python:3.13-slim docker digest to 168d3a5 ([#511](https://github.com/nmorgowicz-org/persona-forge/issues/511)) ([2a279fa](https://github.com/nmorgowicz-org/persona-forge/commit/2a279fa3d1bef09ced477eb2d931a13ae096d1ad))
+* **deps:** update python:3.13-slim docker digest to ae14d4c ([#473](https://github.com/nmorgowicz-org/persona-forge/issues/473)) ([37a8cac](https://github.com/nmorgowicz-org/persona-forge/commit/37a8cac0c69699b57bb670e2e929d31b78c08ed7))
+* **deps:** update python:3.13-slim docker digest to e48f59c ([a6b0661](https://github.com/nmorgowicz-org/persona-forge/commit/a6b06617469a4ebb236ef60118a745ce172cd06a))
+* **renovate:** group development and CI tooling without slowing updates ([3fdf99b](https://github.com/nmorgowicz-org/persona-forge/commit/3fdf99b8ab7d53ece2284aec7259c2f0edf9c7d2))
+
 ## [3.3.0](https://github.com/nmorgowicz-org/persona-forge/compare/persona-forge-v3.2.0...persona-forge-v3.3.0) (2026-10-29)
 
 
