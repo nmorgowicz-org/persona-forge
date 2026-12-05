@@ -277,10 +277,12 @@ export function OmniVoicePanel({ onVoiceCreated }: OmniVoicePanelProps) {
   )
 
   // -- Init --
-  const initRef = useMemo(() => ({ done: false }), [])
-
-  if (!initRef.done) {
-    initRef.done = true
+  // One-time default-accent seed, applied during the first render exactly as the previous
+  // render-phase guard did it -- a lazy state initializer runs once per mount, so the store
+  // is only touched when the panel is genuinely empty (no restored gender/age/accent from a
+  // previous session or deep link). Writing it from an effect would land one frame later and
+  // flash the un-seeded controls.
+  useState(() => {
     if (
       DEFAULT_ACCENT &&
       selections.gender == null &&
@@ -289,7 +291,8 @@ export function OmniVoicePanel({ onVoiceCreated }: OmniVoicePanelProps) {
     ) {
       setSelections(selectionsFromInstruct(DEFAULT_ACCENT.instruct))
     }
-  }
+    return null
+  })
 
   // Load library on mount only if the store is empty.
   useEffect(() => {
