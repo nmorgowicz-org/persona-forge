@@ -58,10 +58,4 @@ jobs:
         run: python scripts/validate_repo.py
 
       - name: Run tests (pytest, fast, fake only)
-        # NUMBA_DISABLE_JIT: librosa.yin's localmin/parabolic stencils are numba guvectorize
-        # ufuncs; their compiled codegen segfaults intermittently under xdist on the ARC runners
-        # (Fatal Python error: Segmentation fault in numba/np/ufunc/gufunc.py). JIT off keeps
-        # the same results and removes the crash path.
-        env:
-          NUMBA_DISABLE_JIT: "1"
         run: PYTHONPATH=src:src/export python -m pytest -m "not slow and not requires_torch and not requires_model_weights and not requires_openvino_ir" -n auto --tb=short tests/tier1_unit tests/tier2_backend tests/tier3_api_integration
