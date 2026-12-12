@@ -41,7 +41,6 @@ def _tone(path, hertz, seconds=2.0, rate=16000):
 
 
 def test_a_low_pitch_clip_is_estimated_male_and_a_high_one_female(tmp_path):
-    pytest.importorskip("librosa")
     _tone(tmp_path / "low.wav", 110)
     _tone(tmp_path / "high.wav", 220)
     assert voice_catalog.estimate_gender(tmp_path / "low.wav") == "male"
@@ -49,7 +48,6 @@ def test_a_low_pitch_clip_is_estimated_male_and_a_high_one_female(tmp_path):
 
 
 def test_silence_is_not_given_a_gender(tmp_path):
-    pytest.importorskip("librosa")
     import numpy as np
     import soundfile
 
