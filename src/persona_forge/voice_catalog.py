@@ -33,6 +33,14 @@ GENERATED_ENGINES = ("kitten2", "phonon-31m", "kokoro", "pocket-lite")
 # 165-255 Hz and male around 85-155 Hz; the overlap is where an estimate goes wrong.
 PITCH_SPLIT_HZ = 165.0
 
+# Fundamental-frequency search range and framing for the median-pitch estimate. The rate is fixed so
+# the lag search is bounded by an octave below the lowest adult voice.
+PITCH_MIN_HZ = 65.0
+PITCH_MAX_HZ = 400.0
+_ANALYSIS_RATE = 16000
+_FRAME_SAMPLES = 1024
+_HOP_SAMPLES = 256
+
 _ACCENTS = {"en-us": "American", "en-gb": "British", "en-au": "Australian", "en-ca": "Canadian", "en-in": "Indian"}
 # Kokoro names read <language><gender>_<name>: a/b are American/British English, and the second
 # letter is f or m for every language.
@@ -61,23 +69,74 @@ def gender_from_name(name: str) -> str | None:
     return "female" if female else "male"
 
 
+def _analysis_frames(audio):
+    """Overlapping frames of ``audio`` as a (frames, samples) matrix."""
+    import numpy as np
+
+    if audio.size < _FRAME_SAMPLES:
+        return np.empty((0, _FRAME_SAMPLES), dtype=audio.dtype)
+    count = 1 + (audio.size - _FRAME_SAMPLES) // _HOP_SAMPLES
+    offset = np.arange(_FRAME_SAMPLES)[None, :] + _HOP_SAMPLES * np.arange(count)[:, None]
+    return audio[offset]
+
+
+def _yin_pitch(frames):
+    """Frame-wise YIN fundamental frequency in Hz (numpy only; no numba kernels to compile).
+
+    ``d(tau) = sum_j (x_j - x_{j+tau})^2`` comes from the energy prefix sums and the zero-padded
+    autocorrelation, so a clip costs a handful of FFTs rather than a per-lag loop.
+    """
+    import numpy as np
+
+    if frames.shape[0] == 0:
+        return np.empty(0)
+    tau_min = max(2, int(_ANALYSIS_RATE / PITCH_MAX_HZ))
+    tau_max = min(_FRAME_SAMPLES // 2, int(_ANALYSIS_RATE / PITCH_MIN_HZ) + 1)
+    taus = np.arange(tau_max + 2)
+    spectrum = np.fft.rfft(frames, n=2 * _FRAME_SAMPLES, axis=1)
+    autocorrelation = np.fft.irfft(spectrum * np.conj(spectrum), n=2 * _FRAME_SAMPLES, axis=1)
+    energy = np.concatenate(
+        [np.zeros((frames.shape[0], 1)), np.cumsum(frames.astype(np.float64) ** 2, axis=1)], axis=1
+    )
+    difference = (
+        energy[:, _FRAME_SAMPLES - taus]
+        + energy[:, -1:]
+        - energy[:, taus]
+        - 2.0 * autocorrelation[:, taus]
+    )
+    cumulative = np.cumsum(difference[:, 1:], axis=1)
+    normalized = difference[:, 1:] * np.arange(1, tau_max + 2) / np.maximum(cumulative, 1e-12)
+    window = normalized[:, tau_min - 1 : tau_max]
+    absolute = window < 0.1
+    chosen = np.where(absolute.any(axis=1), absolute.argmax(axis=1), window.argmin(axis=1)) + tau_min
+    left = difference[np.arange(len(chosen)), chosen - 1]
+    centre = difference[np.arange(len(chosen)), chosen]
+    right = difference[np.arange(len(chosen)), chosen + 1]
+    curvature = left - 2.0 * centre + right
+    shift = np.where(np.abs(curvature) > 1e-12, 0.5 * (left - right) / np.where(curvature == 0, 1.0, curvature), 0.0)
+    return _ANALYSIS_RATE / (chosen + np.clip(shift, -1.0, 1.0))
+
+
 def estimate_gender(wav_path: Path) -> str | None:
     """Median-pitch guess for a reference clip, or ``None`` when no steady voiced speech is found."""
-    import librosa
     import numpy as np
     import soundfile
 
     audio, rate = soundfile.read(str(wav_path), dtype="float32", always_2d=False)
+    audio = np.asarray(audio, dtype=np.float32)
     if audio.ndim > 1:
         audio = audio.mean(axis=1)
-    if rate != 16000:
-        audio = librosa.resample(audio, orig_sr=rate, target_sr=16000)
-    pitch = librosa.yin(audio, fmin=65, fmax=400, sr=16000, frame_length=1024)
-    loudness = librosa.feature.rms(y=audio, frame_length=1024, hop_length=256)[0]
-    count = min(len(pitch), len(loudness))
-    if count == 0:
+    if rate != _ANALYSIS_RATE and audio.size:
+        # Linear interpolation is enough here: the estimate only looks below 400 Hz, far from the
+        # band where resampling quality would matter.
+        positions = np.arange(int(round(audio.size * _ANALYSIS_RATE / rate))) * (rate / _ANALYSIS_RATE)
+        audio = np.interp(positions, np.arange(audio.size), audio).astype(np.float32)
+    frames = _analysis_frames(audio)
+    if frames.shape[0] == 0:
         return None
-    voiced = pitch[:count][loudness[:count] > 0.25 * np.median(loudness[:count])]
+    loudness = np.sqrt(np.mean(np.square(frames, dtype=np.float64), axis=1))
+    voiced = _yin_pitch(frames)
+    voiced = voiced[loudness > 0.25 * np.median(loudness)]
     voiced = voiced[(voiced > 70) & (voiced < 390)]
     if len(voiced) < 20:
         return None
