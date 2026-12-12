@@ -100,10 +100,10 @@ dev = [
   "hatchling>=1.32.4",
 ]
 openvino = [
-  "openvino==2026.5.0",
+  "openvino==2026.5.1",
 ]
 export = [
-  "openvino==2026.5.0",
+  "openvino==2026.5.1",
   "nncf==3.5.0",
 ]
 
