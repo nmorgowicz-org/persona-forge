@@ -163,20 +163,30 @@ export function CompareTab({
   }, [])
 
   // Arriving from a voice's "Compare engines": start with that voice on every cloning engine.
-  useEffect(() => {
-    if (!startVoice || !loaded) return
-    if (!voices.some((v) => v.voice_id === startVoice && v.kind === 'library')) return
+  const [appliedStartVoice, setAppliedStartVoice] = useState<string | null>(null)
+  if (!startVoice && appliedStartVoice !== null) {
+    setAppliedStartVoice(null)
+  } else if (
+    startVoice &&
+    loaded &&
+    startVoice !== appliedStartVoice &&
+    voices.some((v) => v.voice_id === startVoice && v.kind === 'library')
+  ) {
+    setAppliedStartVoice(startVoice)
     const cloning = models.filter((m) => m.installed !== false && m.capabilities.clone).slice(0, 4)
     if (cloning.length >= 2) setSlots(cloning.map((m) => ({ engine: m.id, voice: startVoice })))
     else setSlots((cur) => cur.map((slot) => ({ ...slot, voice: startVoice })))
-    releaseClips()
     setResults([])
     setRan(null)
     setReference(null)
+  }
+
+  useEffect(() => {
+    if (!appliedStartVoice) return
+    releaseClips()
     onStarted?.()
-    // models and voices are loaded once with `loaded`; only a new start voice should re-seed.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [startVoice, loaded])
+  }, [appliedStartVoice])
 
   function voicesFor(engine: string): VoiceEntry[] {
     const info = models.find((m) => m.id === engine)
