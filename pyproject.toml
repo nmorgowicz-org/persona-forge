@@ -92,7 +92,7 @@ dev = [
   "pytest==9.2.0",
   "pytest-xdist==3.9.0",
   "PyYAML==6.0.5",
-  "ruff==0.17.6",
+  "ruff==0.17.8",
   "requests==2.34.2",
   "soundfile==0.14.0",
   "librosa",
