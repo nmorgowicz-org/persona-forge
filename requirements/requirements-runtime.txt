@@ -9,7 +9,7 @@ einops
 librosa
 onnxruntime
 sox
-transformers==5.12.1
+transformers==5.25.0
 
 # OmniVoice (Persona Forge accent-design engine, docs/architecture/PERSONA_FORGE_STUDIO.md).
 # Installed --no-deps in the Dockerfile since its declared deps (torch/torchaudio/
