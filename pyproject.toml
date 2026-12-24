@@ -18,7 +18,7 @@ dependencies = [
   # (CVE-2026-1839), so it must stay declared at this level.
   "accelerate",
   "librosa",
-  "transformers==5.12.1",
+  "transformers==5.25.0",
   # Native accelerator selection (Phase 4, persona_forge.accelerator_manifest is the source of
   # truth for these numbers). The range must admit every accelerator extra's exact pin below
   # (2.14.0 default down to rocm/xpu's 2.13.0 — those cp313 indexes top out at 2.13.0) because uv

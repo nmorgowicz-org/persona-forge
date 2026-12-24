@@ -1668,7 +1668,7 @@ requires-dist = [
     { name = "torchaudio", marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'cuda13'", specifier = "==2.11.0", index = "https://download.pytorch.org/whl/cu130", conflict = { package = "persona-forge", extra = "cuda13" } },
     { name = "torchaudio", marker = "sys_platform == 'linux' and extra == 'rocm'", specifier = "==2.11.0", index = "https://download.pytorch.org/whl/rocm7.1", conflict = { package = "persona-forge", extra = "rocm" } },
     { name = "torchaudio", marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'xpu'", specifier = "==2.11.0", index = "https://download.pytorch.org/whl/xpu", conflict = { package = "persona-forge", extra = "xpu" } },
-    { name = "transformers", specifier = "==5.12.1" },
+    { name = "transformers", specifier = "==5.25.0" },
     { name = "triton-rocm", marker = "sys_platform == 'linux' and extra == 'rocm'", specifier = "==3.7.1", index = "https://download.pytorch.org/whl/rocm7.1", conflict = { package = "persona-forge", extra = "rocm" } },
     { name = "triton-xpu", marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'xpu'", specifier = "==3.7.2", index = "https://download.pytorch.org/whl/xpu", conflict = { package = "persona-forge", extra = "xpu" } },
     { name = "waitress", marker = "sys_platform == 'win32'", specifier = "==3.0.2" },
