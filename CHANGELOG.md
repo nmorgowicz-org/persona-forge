@@ -7,6 +7,21 @@
 * **desktop:** recognize NVIDIA's CUDA UMD version header so CUDA 13-capable drivers select the correct accelerator environment.
 * **packaging:** preserve package-specific accelerator wheel sources in standalone launcher and desktop requirements.
 
+## [3.3.2](https://github.com/nmorgowicz-org/persona-forge/compare/persona-forge-v3.3.1...persona-forge-v3.3.2) (2026-12-24)
+
+
+### Bug Fixes
+
+* **deps:** consolidate open renovate/dependabot PRs 544-551 ([c3891dd](https://github.com/nmorgowicz-org/persona-forge/commit/c3891dd891f69f4ad8c682083e8e72dc11ff229c))
+* **deps:** update rust crate libc to v0.2.192 ([#541](https://github.com/nmorgowicz-org/persona-forge/issues/541)) ([85d1103](https://github.com/nmorgowicz-org/persona-forge/commit/85d110340a49189a6534d5cdabf5ba55e8938cf8))
+
+
+### Miscellaneous Chores
+
+* **deps:** update dependency typescript to v7.1.2 ([#543](https://github.com/nmorgowicz-org/persona-forge/issues/543)) ([93ab8a7](https://github.com/nmorgowicz-org/persona-forge/commit/93ab8a7de921bd176d54b0809479cd3563c0d86a))
+* **deps:** update development and ci tooling ([#540](https://github.com/nmorgowicz-org/persona-forge/issues/540)) ([d4453e7](https://github.com/nmorgowicz-org/persona-forge/commit/d4453e7693d0a9c92473a51c6df66711d8f1e639))
+* **deps:** update python:3.13-slim docker digest to 8ecf205 ([#552](https://github.com/nmorgowicz-org/persona-forge/issues/552)) ([c920dd0](https://github.com/nmorgowicz-org/persona-forge/commit/c920dd0cf5d8167049a3308d7d9f0ac847fa139c))
+
 ## [3.3.1](https://github.com/nmorgowicz-org/persona-forge/compare/persona-forge-v3.3.0...persona-forge-v3.3.1) (2026-12-19)
 
 
