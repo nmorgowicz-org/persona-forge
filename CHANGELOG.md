@@ -7,6 +7,27 @@
 * **desktop:** recognize NVIDIA's CUDA UMD version header so CUDA 13-capable drivers select the correct accelerator environment.
 * **packaging:** preserve package-specific accelerator wheel sources in standalone launcher and desktop requirements.
 
+## [3.3.2](https://github.com/nmorgowicz-org/persona-forge/compare/persona-forge-v3.3.1...persona-forge-v3.3.2) (2027-01-01)
+
+
+### Bug Fixes
+
+* **deps:** consolidate open renovate/dependabot PRs 544-551 ([c3891dd](https://github.com/nmorgowicz-org/persona-forge/commit/c3891dd891f69f4ad8c682083e8e72dc11ff229c))
+* **deps:** update frontend npm dependencies ([#555](https://github.com/nmorgowicz-org/persona-forge/issues/555)) ([87cb90d](https://github.com/nmorgowicz-org/persona-forge/commit/87cb90d40d3435d27e4ea2ede11c4141bb9f5588))
+* **deps:** update rust crate libc to v0.2.192 ([#541](https://github.com/nmorgowicz-org/persona-forge/issues/541)) ([85d1103](https://github.com/nmorgowicz-org/persona-forge/commit/85d110340a49189a6534d5cdabf5ba55e8938cf8))
+
+
+### Miscellaneous Chores
+
+* **deps:** lock file maintenance ([#556](https://github.com/nmorgowicz-org/persona-forge/issues/556)) ([317f668](https://github.com/nmorgowicz-org/persona-forge/commit/317f66869259e2f3fc8f8c9b57fdb4da9ddba5a6))
+* **deps:** lock file maintenance ([#557](https://github.com/nmorgowicz-org/persona-forge/issues/557)) ([71f1018](https://github.com/nmorgowicz-org/persona-forge/commit/71f101877d331aed49c16b772e663c31e59e5706))
+* **deps:** lock file maintenance ([#558](https://github.com/nmorgowicz-org/persona-forge/issues/558)) ([054d59c](https://github.com/nmorgowicz-org/persona-forge/commit/054d59cf620d6a004ab8898c09644794d4d5b1f6))
+* **deps:** update dependency typescript to v7.1.2 ([#543](https://github.com/nmorgowicz-org/persona-forge/issues/543)) ([93ab8a7](https://github.com/nmorgowicz-org/persona-forge/commit/93ab8a7de921bd176d54b0809479cd3563c0d86a))
+* **deps:** update development and ci tooling ([#540](https://github.com/nmorgowicz-org/persona-forge/issues/540)) ([d4453e7](https://github.com/nmorgowicz-org/persona-forge/commit/d4453e7693d0a9c92473a51c6df66711d8f1e639))
+* **deps:** update development and ci tooling ([#554](https://github.com/nmorgowicz-org/persona-forge/issues/554)) ([69cac80](https://github.com/nmorgowicz-org/persona-forge/commit/69cac80675ed0798ec392c0c2ee19b128d76a921))
+* **deps:** update python:3.13-slim docker digest to 8ecf205 ([#552](https://github.com/nmorgowicz-org/persona-forge/issues/552)) ([c920dd0](https://github.com/nmorgowicz-org/persona-forge/commit/c920dd0cf5d8167049a3308d7d9f0ac847fa139c))
+* **deps:** update rust crate serde_json to v1.0.158 ([#559](https://github.com/nmorgowicz-org/persona-forge/issues/559)) ([0f92d33](https://github.com/nmorgowicz-org/persona-forge/commit/0f92d3349a7b058cf36795e75bfb8a0990025b3f))
+
 ## [3.3.1](https://github.com/nmorgowicz-org/persona-forge/compare/persona-forge-v3.3.0...persona-forge-v3.3.1) (2026-12-19)
 
 
